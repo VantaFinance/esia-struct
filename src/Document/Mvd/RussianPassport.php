@@ -12,7 +12,7 @@ declare(strict_types=1);
 namespace Vanta\Integration\Esia\Struct\Document\Mvd;
 
 use DateTimeImmutable;
-use Symfony\Component\Serializer\Annotation\Context;
+use Symfony\Component\Serializer\Attribute\Context;
 use Symfony\Component\Serializer\Attribute\Ignore;
 use Symfony\Component\Serializer\Attribute\SerializedName;
 use Symfony\Component\Serializer\Normalizer\DateTimeNormalizer;

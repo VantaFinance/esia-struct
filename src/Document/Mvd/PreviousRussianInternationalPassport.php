@@ -12,7 +12,7 @@ declare(strict_types=1);
 namespace Vanta\Integration\Esia\Struct\Document\Mvd;
 
 use DateTimeImmutable;
-use Symfony\Component\Serializer\Annotation\SerializedPath;
+use Symfony\Component\Serializer\Attribute\SerializedPath;
 use Vanta\Integration\Esia\Struct\Document\DocumentType;
 
 final readonly class PreviousRussianInternationalPassport extends PreviousDocument
