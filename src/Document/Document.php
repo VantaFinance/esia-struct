@@ -11,7 +11,7 @@ declare(strict_types=1);
 
 namespace Vanta\Integration\Esia\Struct\Document;
 
-use Symfony\Component\Serializer\Annotation as Serializer;
+use Symfony\Component\Serializer\Attribute as Serializer;
 use Vanta\Integration\Esia\Struct\Bridge\Serializer\Attribute\DiscriminatorDefault;
 use Vanta\Integration\Esia\Struct\Document\Fns\IncomeReference;
 use Vanta\Integration\Esia\Struct\Document\Fns\PayoutIncome;

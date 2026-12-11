@@ -6,7 +6,15 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        php: [ 8.2 , 8.3 ]
+        include:
+          - php: '8.2'
+            symfony: '7.4.*'
+          - php: '8.3'
+            symfony: '7.4.*'
+          - php: '8.4'
+            symfony: '8.0.*'
+          - php: '8.4'
+            symfony: '^8.0'
     steps:
       - uses: actions/checkout@v3.3.0
 
@@ -14,11 +22,16 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          tools: composer:v2
+          tools: composer:v2, flex
           coverage: none
 
-      - name: Run test suite on PHP ${{ matrix.php }}
-        uses: ramsey/composer-install@v2
-        with:
-          composer-options: --optimize-autoloader
-      - run: ./vendor/bin/phpunit tests/
+      - name: Install dependencies with Symfony ${{ matrix.symfony }}
+        env:
+          SYMFONY_REQUIRE: ${{ matrix.symfony }}
+        run: |
+          composer update --with-all-dependencies --no-interaction --prefer-dist --optimize-autoloader
+          php --version
+          composer show symfony/serializer
+
+      - name: Run test suite
+        run: ./vendor/bin/phpunit tests/

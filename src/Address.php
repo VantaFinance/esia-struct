@@ -11,7 +11,7 @@ declare(strict_types=1);
 
 namespace Vanta\Integration\Esia\Struct;
 
-use Symfony\Component\Serializer\Annotation\SerializedPath;
+use Symfony\Component\Serializer\Attribute\SerializedPath;
 use Symfony\Component\Uid\NilUuid;
 use Symfony\Component\Uid\Uuid;
 
