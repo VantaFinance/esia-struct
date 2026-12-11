@@ -12,7 +12,7 @@ jobs:
           - php: '8.3'
             symfony: '7.4.*'
           - php: '8.4'
-            symfony: '8.0.*'
+            symfony: '8.1.*'
           - php: '8.4'
             symfony: '^8.0'
     steps:
